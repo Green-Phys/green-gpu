@@ -22,7 +22,7 @@ jobs:
         #manually source /etc/profile such that lmod is set up:
         . /etc/profile
 
-        module load BuildEnv/gcc-12.2.0.lua cuda-sdk;
+        module load BuildEnv/gcc-12.2.0.lua cuda-sdk lcov/2.6;
         mkdir -p build;
         cd build;
         cmake -DGPU_ARCHS="61;70;75;80;86;90" -DCMAKE_CXX_FLAGS=" --coverage -fno-inline -fno-inline-small-functions -fno-default-inline -fprofile-arcs -ftest-coverage " ..;
@@ -34,7 +34,7 @@ jobs:
       run: |
         #manually source /etc/profile such that lmod is set up:
         . /etc/profile
-        module load BuildEnv/gcc-12.2.0.lua cuda-sdk;
+        module load BuildEnv/gcc-12.2.0.lua cuda-sdk lcov/2.6;
         cd build;
         # run test on GPU node
         #srun -p GPU --time 1:0:0 --exclusive -N 1 -n 1 test/cu_solver_test
@@ -44,9 +44,9 @@ jobs:
       run: |
         #manually source /etc/profile such that lmod is set up:
         . /etc/profile
-        module load BuildEnv/gcc-12.2.0.lua;
+        module load BuildEnv/gcc-12.2.0.lua lcov/2.6;
         cd build;
-        lcov --capture --directory . --output-file coverage.info;
+        lcov --ignore-errors inconsistent,inconsistent --capture --directory . --output-file coverage.info;
         lcov --remove coverage.info '/usr/*' --output-file coverage.info
         lcov --remove coverage.info '/opt/ohpc/pub/compiler/*' --output-file coverage.info
         lcov --remove coverage.info '*_deps*' --output-file coverage.info
