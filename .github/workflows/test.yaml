@@ -46,7 +46,7 @@ jobs:
         . /etc/profile
         module load BuildEnv/gcc-12.2.0.lua lcov/2.6;
         cd build;
-        lcov --ignore-errors inconsistent,inconsistent --capture --directory . --output-file coverage.info;
+        lcov --ignore-errors source,inconsistent --capture --directory . --output-file coverage.info;
         lcov --remove coverage.info '/usr/*' --output-file coverage.info
         lcov --remove coverage.info '/opt/ohpc/pub/compiler/*' --output-file coverage.info
         lcov --remove coverage.info '*_deps*' --output-file coverage.info
